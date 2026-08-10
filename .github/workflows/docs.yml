@@ -59,9 +59,9 @@ jobs:
       PLAYWRIGHT_DEMO: '1'
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
           cache: npm
@@ -91,7 +91,7 @@ jobs:
     outputs:
       has_site: ${{ steps.check-site.outputs.has_site }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: GIF démo (artefact Playwright)
         if: ${{ github.event.inputs.skip_playwright != true }}
@@ -100,7 +100,7 @@ jobs:
           name: demo-gifs
           path: docs/public/demo
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
           cache: npm
